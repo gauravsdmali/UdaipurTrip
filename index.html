@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Udaipur Road Trip — 18–19 July 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:wght@500;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E3245;
+    --ink-2:#274A55;
+    --teal:#2C6E71;
+    --teal-deep:#1B4B4E;
+    --gold:#E3A337;
+    --gold-deep:#B87A1E;
+    --terracotta:#C1633B;
+    --ivory:#F7F0E1;
+    --ivory-2:#F1E6D0;
+    --charcoal:#2B2620;
+    --line: rgba(43,38,32,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--charcoal);
+    font-family:'Karla', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Marcellus', serif;}
+  .voice{font-family:'Cormorant Garamond', serif;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(227,163,55,0.25), transparent 55%),
+      linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 55%, var(--teal-deep) 100%);
+    color:var(--ivory);
+    padding:4.5rem 1.5rem 6rem;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:64px;
+    background:var(--ivory);
+    clip-path: polygon(0 100%, 4% 30%, 8% 60%, 12% 20%, 16% 55%, 20% 15%, 24% 50%, 28% 10%, 32% 45%, 36% 12%, 40% 48%, 44% 18%, 48% 52%, 52% 14%, 56% 46%, 60% 16%, 64% 50%, 68% 12%, 72% 48%, 76% 18%, 80% 52%, 84% 14%, 88% 46%, 92% 20%, 96% 55%, 100% 100%);
+  }
+  .eyebrow{
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    font-size:12px;
+    font-weight:600;
+    color:var(--gold);
+    margin-bottom:1.1rem;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    margin:0 0 0.6rem;
+    font-weight:400;
+    letter-spacing:0.01em;
+  }
+  .hero .sub{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(1.2rem, 2.4vw, 1.6rem);
+    font-style:italic;
+    color:#E9DEC7;
+    margin:0 0 2.2rem;
+  }
+  .route-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:0.9rem;
+    background:rgba(247,240,225,0.08);
+    border:1px solid rgba(227,163,55,0.45);
+    border-radius:999px;
+    padding:0.7rem 1.6rem;
+    font-size:0.95rem;
+    color:var(--ivory);
+  }
+  .route-badge b{color:var(--gold); font-weight:600;}
+  .route-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+
+  /* ---------- SECTION SHELLS ---------- */
+  main{max-width:880px; margin:0 auto; padding:0 1.5rem 2rem;}
+  .day-header{
+    display:flex;
+    align-items:baseline;
+    gap:1rem;
+    margin:4rem 0 2.2rem;
+  }
+  .day-header .num{
+    font-family:'Marcellus', serif;
+    font-size:3.2rem;
+    color:var(--gold-deep);
+    line-height:1;
+  }
+  .day-header .meta{flex:1;}
+  .day-header .meta .label{
+    text-transform:uppercase;
+    letter-spacing:0.2em;
+    font-size:0.75rem;
+    color:var(--teal-deep);
+    font-weight:700;
+  }
+  .day-header .meta h2{
+    margin:0.2rem 0 0;
+    font-size:1.7rem;
+    font-weight:400;
+  }
+  .day-header::after{
+    content:"";
+    flex:0 0 auto;
+    align-self:center;
+    width:120px;
+    height:1px;
+    background:linear-gradient(90deg, var(--line), transparent);
+  }
+
+  /* ---------- STOP CARD ---------- */
+  .stop{
+    position:relative;
+    display:grid;
+    grid-template-columns:108px 1fr;
+    gap:1.4rem;
+    padding:1.6rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .stop:last-child{border-bottom:none;}
+  .stop-arch{
+    width:108px;
+    height:132px;
+    border-radius:54px 54px 6px 6px;
+    background:linear-gradient(160deg, var(--teal) 0%, var(--teal-deep) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    flex-shrink:0;
+    overflow:hidden;
+  }
+  .stop-arch::before{
+    content:"";
+    position:absolute;
+    inset:6px;
+    border-radius:48px 48px 4px 4px;
+    border:1px solid rgba(227,163,55,0.55);
+    z-index:2;
+    pointer-events:none;
+  }
+  .stop-arch svg{width:52px; height:52px; position:relative; z-index:1;}
+  .stop-arch img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+  }
+  .stop-body .time{
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--terracotta);
+    font-weight:700;
+    margin-bottom:0.25rem;
+  }
+  .stop-body h3{
+    margin:0 0 0.35rem;
+    font-size:1.35rem;
+    font-weight:400;
+  }
+  .stop-body p{
+    margin:0;
+    font-size:0.98rem;
+    line-height:1.55;
+    color:#4a453c;
+  }
+
+  /* meal / transit rows (lighter weight, no arch) */
+  .beat{
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+    padding:0.9rem 0 0.9rem 1.5rem;
+    color:#7a7469;
+    font-size:0.92rem;
+    font-style:italic;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.15rem;
+  }
+  .beat .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--gold-deep);
+    flex-shrink:0;
+  }
+
+  /* ---------- HIGHLIGHTS ---------- */
+  .highlights{
+    margin:4.5rem 0 3rem;
+    background:var(--ivory-2);
+    border-radius:20px;
+    padding:2.6rem 2rem;
+    text-align:center;
+  }
+  .highlights .label{
+    text-transform:uppercase;
+    letter-spacing:0.25em;
+    font-size:0.8rem;
+    font-weight:700;
+    color:var(--teal-deep);
+    margin-bottom:0.6rem;
+  }
+  .highlights h2{margin:0 0 1.8rem; font-size:1.9rem; font-weight:400;}
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0.7rem;
+  }
+  .chip{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:0.55rem 1.2rem;
+    font-size:0.9rem;
+    font-weight:600;
+    color:var(--ink);
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+  }
+  .chip svg{width:16px;height:16px;flex-shrink:0;}
+
+  footer{
+    text-align:center;
+    padding:2.5rem 1.5rem 3rem;
+    color:#8a8377;
+    font-size:0.85rem;
+  }
+  footer .voice{font-size:1.15rem; color:var(--ink-2); display:block; margin-bottom:0.6rem;}
+
+  @media (max-width: 560px){
+    .stop{grid-template-columns:80px 1fr;}
+    .stop-arch{width:80px; height:98px; border-radius:40px 40px 5px 5px;}
+    .stop-arch svg{width:38px; height:38px;}
+    .day-header .num{font-size:2.4rem;}
+  }
+
+  /* ---------- CLICK-TO-VIEW PHOTO ---------- */
+  .stop{cursor:pointer;}
+  .stop-arch{transition:transform 0.25s ease, box-shadow 0.25s ease;}
+  .stop:hover .stop-arch{
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 10px 22px rgba(27,75,78,0.28);
+  }
+  .stop-body h3{transition:color 0.2s ease;}
+  .stop:hover .stop-body h3{color:var(--teal-deep);}
+
+  .photo-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(30,50,69,0.72);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:2rem 1.2rem;
+    z-index:999;
+  }
+  .photo-overlay.open{display:flex;}
+  .photo-card{
+    position:relative;
+    max-width:720px;
+    width:100%;
+    background:var(--ivory);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,0.4);
+    animation:photoPop 0.25s ease;
+  }
+  @keyframes photoPop{
+    from{opacity:0; transform:scale(0.94) translateY(10px);}
+    to{opacity:1; transform:scale(1) translateY(0);}
+  }
+  .photo-card img{
+    width:100%;
+    max-height:62vh;
+    object-fit:cover;
+    display:block;
+    background:var(--ivory-2);
+  }
+  .photo-card .img-missing{
+    width:100%;
+    height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--ivory-2);
+    color:#8a8377;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.2rem;
+    font-style:italic;
+    text-align:center;
+    padding:1rem;
+  }
+  .photo-caption{
+    padding:1.3rem 1.6rem 1.5rem;
+  }
+  .photo-caption .time{
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--terracotta);
+    font-weight:700;
+    margin-bottom:0.3rem;
+  }
+  .photo-caption h3{
+    margin:0 0 0.4rem;
+    font-family:'Marcellus', serif;
+    font-size:1.4rem;
+    font-weight:400;
+    color:var(--ink);
+  }
+  .photo-caption p{
+    margin:0;
+    font-size:0.95rem;
+    line-height:1.5;
+    color:#4a453c;
+  }
+  .photo-close{
+    position:absolute;
+    top:0.7rem;
+    right:0.7rem;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:none;
+    background:rgba(30,50,69,0.55);
+    color:var(--ivory);
+    font-size:1.2rem;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .photo-close:hover{background:rgba(30,50,69,0.8);}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="eyebrow">A weekend away</div>
+  <h1 class="display">Udaipur Road Trip</h1>
+  <p class="sub">Lakes, palaces and a sunrise over the hills</p>
+  <div class="route-badge">
+    <span>Ahmedabad</span>
+    <span class="route-dot"></span>
+    <span>Udaipur</span>
+    <span style="opacity:0.5;">·</span>
+    <b>18–19 July 2026</b>
+    <span style="opacity:0.5;">·</span>
+    <span>Departs 4:00 AM</span>
+  </div>
+</section>
+
+<main>
+
+  <div class="day-header">
+    <span class="num display">01</span>
+    <div class="meta">
+      <div class="label">18 July</div>
+      <h2 class="display">Arrival and golden hour</h2>
+    </div>
+  </div>
+
+  <div class="stop" onclick="openPhoto('images/shilpgram.jpg','~10:00 AM','Shilpgram','A living crafts village where Rajasthan\'s traditional art, music and architecture are on display — a gentle first stop after the drive.')">
+    <div class="stop-arch">
+      <img src="images/shilpgram.jpg" alt="Shilpgram" onerror="this.remove()">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M8 50 L8 30 Q8 14 32 14 Q56 14 56 30 L56 50" stroke="#E3A337" stroke-width="2.5"/><rect x="16" y="34" width="10" height="16" fill="#E3A337" opacity="0.85"/><rect x="27" y="30" width="10" height="20" fill="#F7F0E1" opacity="0.9"/><rect x="38" y="36" width="10" height="14" fill="#E3A337" opacity="0.85"/><circle cx="32" cy="22" r="3" fill="#F7F0E1"/></svg>
+    </div>
+    <div class="stop-body">
+      <div class="time">~10:00 AM</div>
+      <h3 class="display">Shilpgram</h3>
+      <p>A living crafts village where Rajasthan's traditional art, music and architecture are on display — a gentle first stop after the drive.</p>
+    </div>
+  </div>
+
+  <div class="stop" onclick="openPhoto('images/fateh-sagar-lake.jpg','Late morning','Fateh Sagar Lake','Tea, coffee and unhurried lake views — an easy spot to slow down before lunch.')">
+    <div class="stop-arch">
+      <img src="images/fateh-sagar-lake.jpg" alt="Fateh Sagar Lake" onerror="this.remove()">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M6 40 Q16 34 26 40 T46 40 T58 40" stroke="#F7F0E1" stroke-width="2.5"/><path d="M6 48 Q16 42 26 48 T46 48 T58 48" stroke="#E3A337" stroke-width="2" opacity="0.8"/><circle cx="32" cy="18" r="8" fill="#E3A337" opacity="0.9"/></svg>
+    </div>
+    <div class="stop-body">
+      <div class="time">Late morning</div>
+      <h3 class="display">Fateh Sagar Lake</h3>
+      <p>Tea, coffee and unhurried lake views — an easy spot to slow down before lunch.</p>
+    </div>
+  </div>
+
+  <div class="beat"><span class="dot"></span> Lunch</div>
+
+  <div class="beat"><span class="dot"></span> Arihant Farm Villa check-in, 2:00 PM — rest and refresh</div>
+
+  <div class="stop" onclick="openPhoto('images/sajjangarh-monsoon-palace.jpg','Sunset','Sajjangarh — the Monsoon Palace','Perched above the Aravallis, this hilltop palace opens onto a panoramic sunset over all of Udaipur. Worth the climb.')">
+    <div class="stop-arch">
+      <img src="images/sajjangarh-monsoon-palace.jpg" alt="Sajjangarh Monsoon Palace" onerror="this.remove()">
+      <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="34" r="12" fill="#E3A337"/><path d="M4 50 L20 30 L28 40 L36 26 L48 42 L60 50" stroke="#F7F0E1" stroke-width="2.5" fill="none"/></svg>
+    </div>
+    <div class="stop-body">
+      <div class="time">Sunset</div>
+      <h3 class="display">Sajjangarh — the Monsoon Palace</h3>
+      <p>Perched above the Aravallis, this hilltop palace opens onto a panoramic sunset over all of Udaipur. Worth the climb.</p>
+    </div>
+  </div>
+
+  <div class="stop" onclick="openPhoto('images/lake-pichola.jpg','Evening','Lake Pichola','An evening walk along the ghats, with the City Palace lit up across the water — take the boat ride if you have the time.')">
+    <div class="stop-arch">
+      <img src="images/lake-pichola.jpg" alt="Lake Pichola" onerror="this.remove()">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M6 42 Q32 30 58 42" stroke="#F7F0E1" stroke-width="2.5" fill="none"/><path d="M20 42 L20 34 L26 30 L26 42 Z" fill="#E3A337"/><path d="M30 42 L30 30 L34 26 L38 30 L38 42 Z" fill="#E3A337" opacity="0.85"/><path d="M42 42 L42 36 L48 32 L48 42 Z" fill="#E3A337" opacity="0.7"/></svg>
+    </div>
+    <div class="stop-body">
+      <div class="time">Evening</div>
+      <h3 class="display">Lake Pichola</h3>
+      <p>An evening walk along the ghats, with the City Palace lit up across the water — take the boat ride if you have the time.</p>
+    </div>
+  </div>
+
+  <div class="beat"><span class="dot"></span> Dinner, then back to the hotel</div>
+
+  <div class="day-header">
+    <span class="num display">02</span>
+    <div class="meta">
+      <div class="label">19 July</div>
+      <h2 class="display">Heritage and home</h2>
+    </div>
+  </div>
+
+  <div class="stop" onclick="openPhoto('images/bahubali-hills.jpg','Sunrise','Bahubali Hills','An early climb rewarded with a wide view over Badi Lake at first light — the best sunrise on the trip.')">
+    <div class="stop-arch">
+      <img src="images/bahubali-hills.jpg" alt="Bahubali Hills" onerror="this.remove()">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M8 46 L24 20 L40 46 Z" fill="#2C6E71" opacity="0.0"/><path d="M6 48 L26 18 L46 48 Z" stroke="#F7F0E1" stroke-width="2.5" fill="none"/><circle cx="46" cy="16" r="7" fill="#E3A337"/></svg>
+    </div>
+    <div class="stop-body">
+      <div class="time">Sunrise</div>
+      <h3 class="display">Bahubali Hills</h3>
+      <p>An early climb rewarded with a wide view over Badi Lake at first light — the best sunrise on the trip.</p>
+    </div>
+  </div>
+
+  <div class="beat"><span class="dot"></span> Breakfast</div>
+
+  <div class="stop" onclick="openPhoto('images/city-palace.jpg','Morning','City Palace','Udaipur\'s royal seat, layered with courtyards, mosaics and centuries of Mewar history — worth a slow, unrushed walk-through.')">
+    <div class="stop-arch">
+      <img src="images/city-palace.jpg" alt="City Palace" onerror="this.remove()">
+      <svg viewBox="0 0 64 64" fill="none"><rect x="14" y="26" width="36" height="24" fill="#E3A337" opacity="0.85"/><path d="M14 26 L32 12 L50 26 Z" fill="#F7F0E1"/><rect x="30" y="34" width="4" height="16" fill="#1B4B4E"/><rect x="20" y="34" width="6" height="10" fill="#1B4B4E"/><rect x="38" y="34" width="6" height="10" fill="#1B4B4E"/></svg>
+    </div>
+    <div class="stop-body">
+      <div class="time">Morning</div>
+      <h3 class="display">City Palace</h3>
+      <p>Udaipur's royal seat, layered with courtyards, mosaics and centuries of Mewar history — worth a slow, unrushed walk-through.</p>
+    </div>
+  </div>
+
+  <div class="stop" onclick="openPhoto('images/jagdish-temple.jpg','Late morning','Jagdish Temple','A carved Indo-Aryan temple just steps from the City Palace, dedicated to Lord Vishnu.')">
+    <div class="stop-arch">
+      <img src="images/jagdish-temple.jpg" alt="Jagdish Temple" onerror="this.remove()">
+      <svg viewBox="0 0 64 64" fill="none"><rect x="26" y="20" width="12" height="30" fill="#F7F0E1"/><path d="M26 20 L32 8 L38 20 Z" fill="#E3A337"/><rect x="16" y="38" width="8" height="12" fill="#F7F0E1" opacity="0.8"/><rect x="40" y="38" width="8" height="12" fill="#F7F0E1" opacity="0.8"/></svg>
+    </div>
+    <div class="stop-body">
+      <div class="time">Late morning</div>
+      <h3 class="display">Jagdish Temple</h3>
+      <p>A carved Indo-Aryan temple just steps from the City Palace, dedicated to Lord Vishnu.</p>
+    </div>
+  </div>
+
+  <div class="stop" onclick="openPhoto('images/hathi-pol-bazaar.jpg','Shopping','Hathi Pol and Bada Bazaar','Lac bangles, miniature paintings, textiles and silver — the old market streets to pick up something to bring home.')">
+    <div class="stop-arch">
+      <img src="images/hathi-pol-bazaar.jpg" alt="Hathi Pol and Bada Bazaar" onerror="this.remove()">
+      <svg viewBox="0 0 64 64" fill="none"><rect x="10" y="30" width="14" height="18" fill="#E3A337" opacity="0.85"/><rect x="26" y="26" width="14" height="22" fill="#F7F0E1" opacity="0.9"/><rect x="42" y="32" width="14" height="16" fill="#E3A337" opacity="0.7"/><path d="M10 30 L17 22 L24 30 M26 26 L33 18 L40 26 M42 32 L49 24 L56 32" stroke="#1B4B4E" stroke-width="2" fill="none"/></svg>
+    </div>
+    <div class="stop-body">
+      <div class="time">Shopping</div>
+      <h3 class="display">Hathi Pol and Bada Bazaar</h3>
+      <p>Lac bangles, miniature paintings, textiles and silver — the old market streets to pick up something to bring home.</p>
+    </div>
+  </div>
+
+  <div class="beat"><span class="dot"></span> Lunch</div>
+
+  <div class="stop" onclick="openPhoto('images/saheliyon-ki-bari.jpg','Afternoon','Saheliyon ki Bari','The Garden of the Maidens — fountains, lotus pools and marble kiosks, a calm last stop before the road home.')">
+    <div class="stop-arch">
+      <img src="images/saheliyon-ki-bari.jpg" alt="Saheliyon ki Bari" onerror="this.remove()">
+      <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="6" fill="#E3A337"/><path d="M32 32 L32 46 M32 46 L24 54 M32 46 L40 54" stroke="#F7F0E1" stroke-width="2.5" fill="none"/><path d="M10 50 Q32 42 54 50" stroke="#1B4B4E" stroke-width="2" fill="none"/></svg>
+    </div>
+    <div class="stop-body">
+      <div class="time">Afternoon</div>
+      <h3 class="display">Saheliyon ki Bari</h3>
+      <p>The Garden of the Maidens — fountains, lotus pools and marble kiosks, a calm last stop before the road home.</p>
+    </div>
+  </div>
+
+  <div class="beat"><span class="dot"></span> Departure for Ahmedabad, around 5:00 PM</div>
+
+  <div class="highlights">
+    <div class="label">Trip highlights</div>
+    <h2 class="voice">What to look forward to</h2>
+    <div class="chip-row">
+      <span class="chip">🌄 Sunrise, Bahubali Hills</span>
+      <span class="chip">🌅 Sunset, Sajjangarh</span>
+      <span class="chip">👑 City Palace</span>
+      <span class="chip">🌊 Fateh Sagar and Pichola</span>
+      <span class="chip">🛍️ Hathi Pol Market</span>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="voice">Road trip · Lakes · Royal heritage · Sunset · Sunrise · Good food</span>
+  Have a wonderful trip! 🚗
+</footer>
+
+<!-- ---------- PHOTO MODAL ---------- -->
+<div class="photo-overlay" id="photoOverlay" onclick="if(event.target===this) closePhoto()">
+  <div class="photo-card">
+    <button class="photo-close" onclick="closePhoto()">&times;</button>
+    <div id="photoImgWrap"></div>
+    <div class="photo-caption">
+      <div class="time" id="photoTime"></div>
+      <h3 id="photoTitle"></h3>
+      <p id="photoDesc"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openPhoto(src, time, title, desc){
+    document.getElementById('photoTime').textContent = time;
+    document.getElementById('photoTitle').textContent = title;
+    document.getElementById('photoDesc').textContent = desc;
+
+    const wrap = document.getElementById('photoImgWrap');
+    wrap.innerHTML = '';
+    const img = new Image();
+    img.alt = title;
+    img.onload = function(){ wrap.innerHTML = ''; wrap.appendChild(img); };
+    img.onerror = function(){
+      wrap.innerHTML = '<div class="img-missing">Drop a photo named<br><b>' + src.replace('images/','') + '</b><br>into the <b>images</b> folder to see it here.</div>';
+    };
+    img.src = src;
+
+    document.getElementById('photoOverlay').classList.add('open');
+  }
+  function closePhoto(){
+    document.getElementById('photoOverlay').classList.remove('open');
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closePhoto();
+  });
+</script>
+
+</body>
+</html>
